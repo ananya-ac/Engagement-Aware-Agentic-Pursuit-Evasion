@@ -1,5 +1,9 @@
 # LLM Pursuit-Evasion
 
+This is the official repository for the AAAI Fall Symposium 2026 paper
+[*Engagement-Aware Agentic Pursuit-Evasion*](https://ojs.aaai.org/index.php/AAAI-SS/article/view/43500)
+(see [Citation](#citation)).
+
 A multi-agent pursuit-evasion / perimeter-defense simulation testbed where a
 "blue" defender swarm is coordinated by either rule-based logic or an
 LLM-backed role planner (via OpenRouter), against a "red" attacker team that
@@ -184,3 +188,23 @@ CSVs.
   planner calls are not deterministic (a live API call each planning cycle),
   so `--planner llm` runs will vary between invocations even at a fixed seed.
 - `--planner rule` runs are fully deterministic given a seed.
+
+## Citation
+
+If you use this code, please cite:
+
+```bibtex
+@article{Acharya_Goyette_Ataei_Stoica_Dhiman_Khojasteh_2026,
+  title        = {Engagement-Aware Agentic Pursuit-Evasion},
+  author       = {Acharya, Ananya and Goyette, Trenton and Ataei, Masoud and Stoica, Adrian and Dhiman, Vikas and Khojasteh, Mohammad Javad},
+  journal      = {Proceedings of the AAAI Symposium Series},
+  volume       = {10},
+  number       = {1},
+  pages        = {863--870},
+  year         = {2026},
+  month        = {Nov.},
+  url          = {https://ojs.aaai.org/index.php/AAAI-SS/article/view/43500},
+  DOI          = {10.1609/aaaiss.v10i1.43500},
+  abstractNote = {This paper presents a hierarchical multi-agent architecture in which independent large language model (LLM) planners perform strategic role assignment for attacking and defending robot teams, decoupled from low-level control execution. At each planning cycle, each team's LLM planner observes its own team in full but the opposing team only within its robots' combined field of view, then assigns each robot a tactical role -- e.g., hold a perimeter, neutralize an intruder on contact, or converge with teammates for capture -- together with a natural-language justification. Each robot independently executes its assigned role through a receding-horizon model predictive control (MPC) controller, followed by a discrete-time control barrier function (CBF) filter for safety and role-dependent engagement constraints. Differentiated capture and neutralization incentives require the defending planner to balance threat resolution against resource allocation under partial observability. We evaluate the framework across variable-sized adversary teams using both state-based tactical reasoning and image-based contact classification. Results show that collective team behavior can be adapted through high-level LLM role assignment while retaining the same underlying low-level control architecture.}
+}
+```
